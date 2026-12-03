@@ -1,0 +1,21 @@
+{% extends "base.html" %}
+{% block titulo %} - Ordens de Serviço{% endblock %}
+{% block conteudo %}
+<div>
+    <div>
+        <h2>Ordens de Serviço</h2>
+        <a href="{% url 'ordem_nova' %}">+ Nova Ordem</a>
+    </div>
+    <table>
+        <tr><th>Nº</th><th>Abertura</th><th>Previsão</th><th>Cliente</th><th>Placa</th><th>Modelo</th><th>Situação</th><th>Ações</th></tr>
+        {% for ordem in ordens %}
+        <tr>
+            <td>{{ ordem.id }}</td><td>{{ ordem.data_abertura|date:"d/m/Y H:i" }}</td><td>{{ ordem.previsao_entrega|date:"d/m/Y" }}</td>
+            <td>{{ ordem.cliente.nome }}</td><td>{{ ordem.veiculo.placa }}</td><td>{{ ordem.veiculo.modelo }}</td>
+            <td><span>{{ ordem.situacao }}</span></td>
+            <td><a href="{% url 'ordem_editar' ordem.id %}">Editar</a></td>
+        </tr>
+        {% empty %}<tr><td colspan="8">Nenhuma ordem cadastrada.</td></tr>{% endfor %}
+    </table>
+</div>
+{% endblock %}

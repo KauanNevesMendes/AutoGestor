@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>AutoGestor{% block titulo %}{% endblock %}</title>
+</head>
+<body>
+    <header>
+        <h1>AutoGestor</h1>
+        {% if user.is_authenticated %}
+        <nav>
+            <a href="{% url 'home' %}">Início</a>
+            <a href="{% url 'clientes' %}">Clientes</a>
+            <a href="{% url 'veiculos' %}">Veículos</a>
+            <a href="{% url 'ordens' %}">Ordens de Serviço</a>
+        </nav>
+        <div>
+            <span>Usuário: <strong>{{ request.user.username }}</strong></span>
+            <form method="post" action="{% url 'logout' %}">
+                {% csrf_token %}
+                <button type="submit">Sair</button>
+            </form>
+        </div>
+        {% endif %}
+    </header>
+    <main>
+        {% for mensagem in messages %}<div>{{ mensagem }}</div>{% endfor %}
+        {% block conteudo %}{% endblock %}
+    </main>
+</body>
+</html>

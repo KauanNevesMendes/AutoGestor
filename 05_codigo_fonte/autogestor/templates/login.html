@@ -1,0 +1,16 @@
+{% extends "base.html" %}
+{% block titulo %} - Login{% endblock %}
+{% block conteudo %}
+<div>
+    <h2>Acesso ao Sistema</h2>
+    <p>Sistema de Ordens de Serviço para Oficina Automotiva</p>
+    {% if form.errors %}<div>Usuário ou senha inválidos.</div>{% endif %}
+    <form method="post">
+        {% csrf_token %}
+        <input type="hidden" name="next" value="{{ next }}">
+        <p><label for="id_username">Usuário</label>{{ form.username }}</p>
+        <p><label for="id_password">Senha</label>{{ form.password }}</p>
+        <button type="submit">Entrar</button>
+    </form>
+</div>
+{% endblock %}

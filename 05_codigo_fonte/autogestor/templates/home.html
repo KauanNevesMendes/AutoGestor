@@ -1,0 +1,13 @@
+{% extends "base.html" %}
+{% block conteudo %}
+<div>
+    <h2>Painel Principal - AutoGestor</h2>
+    <p>Olá, <strong>{{ request.user.get_full_name|default:request.user.username }}</strong>! Bem-vindo(a) ao sistema de ordens de serviço da oficina.</p>
+    <p>Utilize o menu ou os atalhos abaixo para acessar clientes, veículos e ordens de serviço.</p>
+    <div>
+        <a href="{% url 'clientes' %}">Clientes</a>
+        <a href="{% url 'veiculos' %}">Veículos</a>
+        <a href="{% url 'ordens' %}">Ordens de Serviço</a>
+    </div>
+</div>
+{% endblock %}

@@ -1,0 +1,21 @@
+{% extends "base.html" %}
+{% block titulo %} - Veículos{% endblock %}
+{% block conteudo %}
+<div>
+    <div>
+        <h2>Veículos</h2>
+        <a href="{% url 'veiculo_novo' %}">+ Novo Veículo</a>
+    </div>
+    <table>
+        <tr><th>Placa</th><th>Modelo</th><th>Ano</th><th>Categoria</th><th>Situação</th><th>Cliente</th></tr>
+        {% for veiculo in veiculos %}
+        <tr>
+            <td>{{ veiculo.placa }}</td><td>{{ veiculo.modelo }}</td><td>{{ veiculo.ano }}</td>
+            <td>{{ veiculo.get_categoria_display }}</td>
+            <td><span>{{ veiculo.situacao }}</span></td>
+            <td>{{ veiculo.cliente.nome }}</td>
+        </tr>
+        {% empty %}<tr><td colspan="6">Nenhum veículo cadastrado.</td></tr>{% endfor %}
+    </table>
+</div>
+{% endblock %}
